@@ -42,6 +42,10 @@ These are the documented source-of-truth lists. The live service uses its own co
 
 `.github/workflows/branch-sync.yml` fast-forwards `master` to `main` on every push to `main`, plus a daily run that repairs any drift. It never force-pushes: if `master` ever gains a commit that `main` lacks, the job fails and leaves `master` untouched, so the fix is to bring that commit onto `main` — not to overwrite `master`. Open PRs against `main`.
 
+## Pull requests
+
+Never merge a pull request in either TickerTick repo ([TickerTick-API](https://github.com/hczhu/TickerTick-API) or [TickerTick-backend](https://github.com/hczhu/TickerTick-backend)) until the owner has reviewed and approved it. Open the PR, share its link, and stop there. Approving one PR does not approve any other, and a request to "open a PR" or "commit and push" is not an approval to merge.
+
 ## Skill packaging
 
 `skills/tickertick/SKILL.md` is the **canonical** skill file. `SKILL.md` at the repo root is a byte-identical **copy**, kept only so the historical root URL `raw.githubusercontent.com/.../main/SKILL.md` keeps serving the real skill.
