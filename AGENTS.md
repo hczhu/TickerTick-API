@@ -44,7 +44,7 @@ These are the documented source-of-truth lists. The live service uses its own co
 
 ## Pull requests
 
-Never merge a pull request in either TickerTick repo ([TickerTick-API](https://github.com/hczhu/TickerTick-API) or [TickerTick-backend](https://github.com/hczhu/TickerTick-backend)) until the owner has reviewed and approved it. Open the PR, share its link, and stop there. Approving one PR does not approve any other, and a request to "open a PR" or "commit and push" is not an approval to merge.
+Never merge a pull request in this repo until the owner has reviewed and approved it. Open the PR, share its link, and stop there. Approving one PR does not approve any other, and a request to "open a PR" or "commit and push" is not an approval to merge.
 
 ## Skill packaging
 
