@@ -16,7 +16,7 @@ Documentation-only repository: it is the **public API contract** for the TickerT
 A context-free grammar; the full grammar and operator/term tables are in `README.md`:
 - Operators: `(and ...)`, `(or ...)`, `(diff query1 query2)` (matches `query1` but not `query2`).
 - Terms: `z:TICKER` (narrow), `tt:TICKER` / `TT:TICKER` (broad), `s:DOMAIN` (no dots/slashes, e.g. `s:wsj`), `T:story_type`, `tag:_best_` (editorial highlights, delivered as a `_best_` entry in a story's `tags`).
-- `T:` story types: curated, earning, market, sec, sec_fin, trade, ugc, analysis, industry, fin_news.
+- `T:` story types: curated, earning, market, trade, ugc, analysis, industry, fin_news.
 
 **`README.md` is the single source of truth for the whole contract**, and its term and story-type tables are exhaustive. There is no second place to check: a term, story type, parameter or response field that is not in the README is not part of the documented API. `docs/` holds only the curated source lists below — no prose documentation. Anything new belongs in the README, and `skills/tickertick/SKILL.md` follows it.
 

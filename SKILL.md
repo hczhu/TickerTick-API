@@ -1,6 +1,6 @@
 ---
 name: tickertick
-description: Query the TickerTick API for stock news stories and ticker search. Use when the user asks for news about a public company or ticker, SEC filings, earnings coverage, analyst or industry articles, or wants to resolve a company name to a ticker symbol.
+description: Query the TickerTick API for stock news stories and ticker search. Use when the user asks for news about a public company or ticker, earnings coverage, analyst or industry articles, or wants to resolve a company name to a ticker symbol.
 ---
 
 Query the TickerTick API for stock news stories and ticker search. Base URL: `https://api.tickertick.com`. Rate limit: 10 req/min per IP (>5 in any 30s window → 30s block).
@@ -53,8 +53,6 @@ query  →  term
 | `T:analysis` | Stock analysis articles |
 | `T:industry` | Industry publications |
 | `T:earning` | Earnings presentations and transcripts |
-| `T:sec` | SEC filings |
-| `T:sec_fin` | Quarterly/annual financial reports |
 | `T:fin_news` | News from well-known financial web sites |
 | `T:market` | Stock market news |
 | `T:trade` | Trading news |
@@ -90,11 +88,6 @@ https://api.tickertick.com/feed?q=(diff tt:nvda T:ugc)&n=20
   (or T:trade T:market T:ugc))
 ```
 A story plus its `similar_stories` forms a cluster, and the story carrying them is the cluster's primary story. A cluster with more than 3 stories makes its primary story important. If any story in the cluster has `_best_` in its `tags`, that story wins — `_best_` is delivered as an entry in `tags` alongside the tickers, not as a separate field.
-
-**SEC filings for a ticker:**
-```
-https://api.tickertick.com/feed?q=(and tt:aapl T:sec_fin)&n=10
-```
 
 **Source-specific:**
 ```

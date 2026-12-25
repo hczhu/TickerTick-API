@@ -50,8 +50,6 @@ Once installed, start a new Claude Code session and invoke it with `/tickertick`
 
 > *"Fetch the most important stories about Apple this week"*
 
-> *"Show me recent SEC filings for Microsoft"*
-
 ### Quick Start with Codex
 
 [Codex](https://developers.openai.com/codex) is OpenAI's coding agent. This repo is also a Codex plugin marketplace, so the same skill installs there:
@@ -86,9 +84,9 @@ import tickertick.query as query
 feed = tt.get_feed(
     query = query.And(
         query.BroadTicker('aapl'),
-        query.StoryType(query.StoryTypes.SEC)
+        query.StoryType(query.StoryTypes.EARNING)
     )
-)  # SEC filings from Apple Inc.
+)  # Earnings news about Apple Inc.
 ```
 
 ## Historical Data
@@ -155,7 +153,7 @@ term --> z:any_stock_ticker | tt:any_stock_ticker | TT:any_stock_ticker | s:any_
 | `tt:stock_ticker` | More broad news stories about `stock_ticker` (more than `z:stock_ticker`). | `tt:aapl` <br> `tt:tsla` |
 | `TT:stock_ticker` | The broadest set of news stories about `stock_ticker` (more than `tt:stock_ticker`). | `TT:aapl` <br> `TT:tsla` |
 | `s:domain_name` | News stories from websites on domain `domain_name` (`domain_name` shouldn't contain '.' or '/'). | `s:wsj` <br> `s:cnbc` |
-| `T:story_type` | News stories of a specific type. See [Story Types](#story-types). | `T:curated` <br> `T:sec` |
+| `T:story_type` | News stories of a specific type. See [Story Types](#story-types). | `T:curated` <br> `T:earning` |
 | `tag:_best_` | Editorially curated highlights. Matching stories carry `_best_` as an entry in their `tags` array. See [Retrieving the Most Important News](#retrieving-the-most-important-news). | `tag:_best_` |
 
 ### Story Types
@@ -165,8 +163,6 @@ term --> z:any_stock_ticker | tt:any_stock_ticker | TT:any_stock_ticker | s:any_
 | T:curated | News stories from a curated list of [top financial/technology news sources](https://github.com/hczhu/TickerTick-API/blob/main/docs/top-news-sources.txt) | [T:curated](https://api.tickertick.com/feed?q=T:curated) |
 | T:earning | Company earnings news (e.g. presentations, transcripts) | [T:earning](https://api.tickertick.com/feed?q=T:earning) |
 | T:market | Stock market news | [T:market](https://api.tickertick.com/feed?q=T:market) |
-| T:sec | SEC filings | [T:sec](https://api.tickertick.com/feed?q=T:sec) |
-| T:sec_fin | Quarterly/annual financial reports | [T:sec_fin](https://api.tickertick.com/feed?q=T:sec_fin) |
 | T:trade | Trading news | [T:trade](https://api.tickertick.com/feed?q=T:trade) |
 | T:ugc | News stories from a curated list of [user-generated content platforms](https://github.com/hczhu/TickerTick-API/blob/main/docs/ugc-sources.txt), e.g. Reddit. | [T:ugc](https://api.tickertick.com/feed?q=T:ugc) |
 | T:analysis | Stock analysis articles from [a curated list of sources](https://github.com/hczhu/TickerTick-API/blob/main/docs/top-news-sources.txt) | [T:analysis](https://api.tickertick.com/feed?q=T:analysis) |
@@ -177,7 +173,6 @@ term --> z:any_stock_ticker | tt:any_stock_ticker | TT:any_stock_ticker | s:any_
 
 | Example query | Semantics | API call URL |
 |---|---|---|
-| `(and tt:aapl s:sec)` | SEC filings from Apple Inc. (ticker: aapl) | [https://api.tickertick.com/feed?q=(and tt:aapl s:sec)](https://api.tickertick.com/feed?q=(and%20tt:aapl%20s:sec)) |
 | `(or tt:meta tt:aapl tt:amzn tt:nflx tt:goog)` | News stories about [FAANG stocks](https://www.investopedia.com/terms/f/faang-stocks.asp) | [https://api.tickertick.com/feed?q=(or tt:meta tt:aapl tt:amzn tt:nflx tt:goog)](https://api.tickertick.com/feed?q=(or%20tt:meta%20tt:aapl%20tt:amzn%20tt:nflx%20tt:goog)) |
 | `(and (or tt:meta tt:goog) s:reddit)` | News stories about Meta (`meta`) and Google (`goog`) from `reddit.com` | [https://api.tickertick.com/feed?q=(and (or tt:meta tt:goog) s:reddit)](https://api.tickertick.com/feed?q=(and%20(or%20tt:meta%20tt:goog)%20s:reddit)) |
 | `(diff (or tt:meta tt:goog) s:reddit)` | News stories about Meta (`meta`) and Google (`goog`) not from Reddit.com | [https://api.tickertick.com/feed?q=(diff (or tt:meta tt:goog) s:reddit)](https://api.tickertick.com/feed?q=(diff%20(or%20tt:meta%20tt:goog)%20s:reddit)) |
